@@ -1,10 +1,12 @@
 # Protocolo
-setup() => emits gameConfigured(setup)
-join() => emit gameWaiting({for:#}), !remaining? emit gameLocked({werewolfs:#})
-getWatchword() => after wwtimeout !pendingPeek? emit gamePolling
-vote(chosen) => 
-   emit gameVote({ remaining: # })
-   emit wwVote { chosen: # } // true only for werewolfs
-   !votesRemaining? 
-      after 3s emit gameKilling { chosen: # }
-      gameOver? emit gameOver(winners)
+`
+>  setup() => emits gameConfigured(setup)<br>
+>  join() => emit gameWaiting({for:#}), !remaining? emit gameLocked({werewolfs:#})<br>
+>  getWatchword() => after wwtimeout !pendingPeek? emit gamePolling<br>
+>  vote(chosen) => <br>
+> >    emit gameVote({ remaining: # }) <br>
+> >    emit wwVote { chosen: # } // truth only for werewolfs <br>
+> >    !votesRemaining? <br>
+> > >       after 3s emit gameKilling { chosen: # }<br>
+> > >       gameOver? emit gameOver(winners)
+`
